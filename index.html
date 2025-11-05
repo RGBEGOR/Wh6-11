@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Государства Центральной Азии (1991–2017)</title>
+  <link rel="shortcut icon" href="img/ico.png" type="image/png">
+  <style>
+    :root{
+      --bg:#0f1b2b; --card:#13243a; --text:#eaf0f8; --muted:#b7c3d6; --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35); --good:#51d68a; --bad:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body{overflow-x:hidden}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg); color:var(--text);
+    }
+    header{
+      background-color:var(--bg); color:#fff; padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid rgba(212,175,55,.35); position:sticky; top:0; z-index:5;
+    }
+    header img{width:65px; margin-right:10px; vertical-align:middle}
+    header h1{display:inline-block; font-size:22px; margin:0; line-height:1.25}
+
+    .container{padding:20px; max-width:900px; margin:0 auto; background:var(--card);
+      border-radius:10px; box-shadow:var(--shadow)}
+
+    p{font-size:18px; color:var(--text); line-height:1.6}
+    ul{margin-left:20px; font-size:18px}
+    ul li{margin:6px 0}
+
+    h2{color:#fff; margin-top:20px; font-size:25px; position:relative}
+    h2::after{content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent); border-radius:999px}
+
+    .image-container{text-align:center; margin:16px 0}
+    .image-container img{max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease; box-shadow:0 6px 16px rgba(0,0,0,.35)}
+    .image-container img:hover{transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45)}
+    .image-container .caption{margin-top:8px; font-size:14px; color:var(--muted)}
+
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+    @media (max-width:880px){.grid-2{grid-template-columns:1fr}}
+
+    .card{background:#0f2136; border:1px solid rgba(212,175,55,.18); border-radius:12px; padding:14px}
+    .callout{
+      border:1px solid rgba(212,175,55,.35); background:#0a1524; border-left:4px solid var(--gold);
+      border-radius:10px; padding:12px 14px; margin:12px 0;
+    }
+    .callout h3{margin:0 0 6px 0; font-size:18px; color:var(--gold); letter-spacing:.3px}
+    .muted{color:var(--muted); font-size:16px}
+
+    .btn{padding:10px 14px; background:transparent; border-radius:8px;
+      border:1px solid var(--gold); color:var(--text); cursor:pointer; transition:.2s ease;
+      display:inline-flex; align-items:center; justify-content:center; white-space:nowrap}
+    .btn:hover{background:rgba(212,175,55,.1); transform:translateY(-1px)}
+    .btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+    .form-control{width:100%; padding:10px 12px; border-radius:8px;
+      border:1px solid rgba(212,175,55,.35); background:#0a1524; color:var(--text)}
+    .q-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center}
+    .q-row>*{min-width:0}
+    .q-feedback{margin-top:6px; font-size:.95rem}
+    .ok{color:var(--good); font-weight:600}
+    .bad{color:var(--bad); font-weight:600}
+
+    /* Мини-таймлайн */
+    .timeline{position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:8px 0}
+    .timeline::before{
+      content:""; position:absolute; left:0; right:0; top:22px; height:3px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.9; border-radius:999px;
+    }
+    .tl-item{position:relative; padding-top:36px}
+    .tl-dot{
+      position:absolute; top:14px; left:50%; transform:translateX(-50%);
+      width:14px; height:14px; border-radius:50%; background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.2);
+    }
+    .tl-date{font-size:14px; color:var(--muted); margin-bottom:2px; text-align:center}
+    .tl-title{font-weight:700; text-align:center}
+    .tl-text{font-size:15px; color:var(--muted); text-align:center}
+
+    @media (max-width:700px){
+      .container{padding:16px}
+      h2{font-size:22px}
+      p,ul{font-size:17px}
+      .q-row{grid-template-columns:1fr}
+      .btn{width:100%}
+      .timeline::before{display:none}
+      .tl-item{padding:0 0 0 22px; text-align:left; border-left:3px solid rgba(212,175,55,.35); padding-left:22px; margin-left:6px}
+      .tl-dot{left:0; top:6px; transform:none}
+      .tl-date,.tl-title,.tl-text{text-align:left}
+    }
+
+    footer{text-align:center; padding:10px; background-color:var(--bg); color:#fff;
+      margin-top:20px; border-top:1px solid rgba(212,175,55,.35)}
+
+    section{will-change:transform,opacity}
+    .reveal{opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .6s ease}
+    .reveal.inview{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>2.6 Государства Центральной Азии в 1991 – 2017 годах </h1>
+  </header>
+
+  <div class="container">
+
+    <!-- Введение -->
+    <section>
+      <h2>Регион и термин «Туркестан»</h2>
+      <div class="card">
+        <p>
+          К странам Центральной Азии обычно относят <strong>Узбекистан, Казахстан, Туркменистан, Таджикистан и Кыргызстан</strong>.
+          В исторической литературе и географии встречается понятие <em>«Туркестан»</em> — многозначный термин, закреплённый в
+          европейской традиции Нового времени и применявшийся к широкому региону тюркских народов Средней Азии.
+        </p>
+        <p class="muted">В XX веке термин использовался в разных контекстах (культурных, географических, административных) и сегодня носит в основном историко-географический характер.</p>
+      </div>
+      <div class="image-container">
+        <img src="./img/K1.png" alt="Центральная Азия — обзор">
+        <div class="caption">Центральная Азия: пять независимых государств, провозгласивших независимость в 1991 году.</div>
+      </div>
+    </section>
+
+    <!-- Казахстан -->
+    <section>
+      <h2>Республика Казахстан: независимость, реформы, столица</h2>
+      <div class="grid-2">
+        <div class="card">
+          <ul>
+            <li><strong>16 декабря 1991</strong> — провозглашение независимости; первым президентом избран <strong>Нурсултан Назарбаев</strong>.</li>
+            <li><strong>1993</strong> — новая Конституция (усиление президентских полномочий); старт масштабных экономических реформ.</li>
+            <li><strong>Ноябрь 1993</strong> — ввод национальной валюты <strong>тенге</strong>.</li>
+            <li>Подписаны соглашения с крупнейшими нефтяными компаниями о разведке на северном Каспии; приватизация крупных предприятий.</li>
+            <li>Принято решение перенести столицу в <em>Акмолу</em>; с <strong>1998</strong> — новое имя столицы: <strong>Астана</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>Февраль 2007</strong> — инициатива сократить президентский срок до 5 лет и увеличить число депутатов парламента.</li>
+            <li>Конституционные изменения позволили Н. Назарбаеву вновь участвовать в выборах; <strong>2010</strong> — закон о первом президенте (Елбасы).</li>
+            <li><strong>2011</strong> — события в Жанаозене (Мангистауская область); есть погибшие и аресты.</li>
+            <li><strong>2015</strong> — победа Н. Назарбаева на внеочередных президентских выборах.</li>
+            <li><span class="muted">Базовые драйверы роста:</span> нефть, газ, металлургия → ускорение смежных отраслей.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K2.png" alt="Казахстан в 1991–2017 гг.">
+        <div class="caption">Тенге (1993) и приватизации новая столица (Астана, 1998) и структурным реформам.</div>
+      </div>
+    </section>
+
+    <!-- Туркменистан -->
+    <section>
+      <h2>Туркменистан: независимость, «Рухнамэ», выход из кризиса</h2>
+      <div class="grid-2">
+        <div class="card">
+          <ul>
+            <li><strong>26 октября 1991</strong> — референдум: большинство за независимость; в декабре — членство в СНГ.</li>
+            <li><strong>1999</strong> — решение Народного совета о пожизненном президентстве <strong>Сапармурата Ниязова</strong> (Туркменбаши); запрет оппозиционных партий.</li>
+            <li>«<em>Рухнамэ</em>» широко пропагандировалась и изучалась в учебных заведениях.</li>
+            <li><strong>2006</strong> — смерть С. Ниязова; президентом избран <strong>Гурбангулы Бердымухамедов</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul>
+            <li>Начало 1990-х — глубокий кризис: к <strong>1998</strong> ВВП ≈ вдвое ниже уровня 1991; дефицит продовольствия, падение уровня жизни.</li>
+            <li>Бесплатная раздача товаров и услуг частично стабилизировала ситуацию; рост добычи газа поддержал экономику.</li>
+            <li>В начале 2000‑х — постепенный выход из кризиса; природные богатства привлекают интерес государств и ТНК.</li>
+            <li><strong>2015–2016</strong> — финансовый кризис на фоне снижения мирового спроса на углеводороды.</li>
+            <li><strong>Сентябрь 2017</strong> — V Азиатские игры в помещениях, Ашхабад: имидж и инвестиционная привлекательность.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K3.png" alt="Туркменистан">
+        <div class="caption">Ресурсная экономика, политическая централизация — Игры‑2017 в Ашхабаде.</div>
+      </div>
+    </section>
+
+    <!-- Таджикистан -->
+    <section>
+      <h2>Таджикистан: от гражданской войны к восстановлению</h2>
+      <div class="grid-2">
+        <div class="card">
+          <ul>
+            <li><strong>9 сентября 1991</strong> — провозглашение независимости.</li>
+            <li><strong>1992–1997</strong> — гражданская война (≈150 тыс. погибших), тяжёлый экономический урон.</li>
+            <li><strong>6 ноября 1994</strong> — Конституция; <strong>Эмомали Рахмон</strong> избран президентом.</li>
+            <li>С конца 1990‑х — восстановление экономики в сотрудничестве с Россией, Китаем, Ираном.</li>
+            <li><span class="muted">Гидроэнергетический потенциал горной страны</span> — стратегический ресурс развития.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>2000</strong> — договор об учреждении Евразийского экономического сообщества.</li>
+            <li>Участие в <strong>ШОС</strong> и <strong>ОДКБ</strong>; запуск крупных инвестиционных проектов с партнёрами.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K4.png" alt="Таджикистан">
+        <div class="caption">Природа история и инфраструктура.</div>
+      </div>
+    </section>
+
+    <!-- Кыргызстан -->
+    <section>
+      <h2>Кыргызстан: демократические перемены и кризисы</h2>
+      <div class="grid-2">
+        <div class="card">
+          <ul>
+            <li><strong>31 августа 1991</strong> — независимость; президент <strong>Аскар Акаев</strong>, курс на демократические реформы.</li>
+            <li>За 1990‑е — рост социального недовольства; <strong>2005</strong> — «Тюльпановая революция», приход к власти <strong>Курманбека Бакиева</strong>.</li>
+            <li><strong>2010</strong> — «Апрельская революция», отставка К. Бакиева, временное правительство во главе с <strong>Розой Отунбаевой</strong>.</li>
+            <li><strong>Июнь 2010</strong> — трагические события в Ошской и Джалал-Абадской областях.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>Октябрь 2011</strong> — президент <strong>Алмазбек Атамбаев</strong>.</li>
+            <li><strong>2017</strong> — взаимные визиты Ш. Мирзиёева и А. Атамбаева (сентябрь/октябрь): резкое улучшение узбекско‑кыргызских отношений.</li>
+            <li><strong>Октябрь 2017</strong> — победа <strong>Сооронбая Жээнбекова</strong> на выборах; <strong>декабрь 2017</strong> — официальный визит в Ташкент.</li>
+            <li><span class="muted">Экономика:</span> приватизация, право частной собственности на землю, рост добычи золота и ртути → стабилизация.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K5.png" alt="Кыргызстан">
+        <div class="caption">Политические трансформации 2005 и 2010 годов, затем курс на стабилизацию и сотрудничество. Тризм и природа</div>
+      </div>
+    </section>
+
+    <!-- Термины -->
+    <section>
+      <h2>Термины</h2>
+      <div class="callout">
+        <h3>Политические технологии</h3>
+        <p>Совокупность приёмов и способов политической деятельности, направленных на преобразование общественного сознания для достижения определённых политических целей.</p>
+      </div>
+      <div class="callout">
+        <h3>Транснациональная корпорация (ТНК)</h3>
+        <p>Компания, имеющая производственные мощности в нескольких государствах и ведущая бизнес в масштабах ряда стран.</p>
+      </div>
+    </section>
+
+    <!-- Мини-таймлайн -->
+    <section id="timeline">
+      <h2>Мини-таймлайн: ключевые вехи (1991–2017)</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">1991</div>
+            <div class="tl-title">Независимость</div>
+            <div class="tl-text">Казахстан (16.12), Таджикистан (09.09), Кыргызстан (31.08).</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">1993</div>
+            <div class="tl-title">Тенге</div>
+            <div class="tl-text">Ввод нацвалюты в Казахстане; соглашения по Каспию.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">1998</div>
+            <div class="tl-title">Астана</div>
+            <div class="tl-text">Новое название столицы Казахстана.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">1999</div>
+            <div class="tl-title">Туркменбаши</div>
+            <div class="tl-text">Пожизненное президентство в Туркменистане.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">1992–1997</div>
+            <div class="tl-title">Таджикистан</div>
+            <div class="tl-text">Гражданская война и мирное урегулирование.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">2005/2010</div>
+            <div class="tl-title">Кыргызстан</div>
+            <div class="tl-text">«Тюльпановая» и «Апрельская» революции.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-date">2017</div>
+            <div class="tl-title">Сближение</div>
+            <div class="tl-text">Визиты лидеров Узбекистана и Кыргызстана; Игры в Ашхабаде.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Мини-практикум -->
+    <section id="quiz">
+      <h2>Мини‑практикум: государства Центральной Азии (1991–2017)</h2>
+      <div class="card">
+
+        <div class="q-item">
+          <p><strong>1.</strong> Укажите дату провозглашения независимости <em>Казахстана</em> (день, месяц, год):</p>
+          <div class="q-row">
+            <input id="q1" type="text" placeholder="Напр.: 16 декабря 1991" class="form-control">
+            <button class="btn" onclick="checkQ1()">Проверить</button>
+          </div>
+          <div id="q1fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>2.</strong> Как называется национальная валюта, введённая в Казахстане в <em>ноябре 1993</em> года?</p>
+          <div class="q-row">
+            <input id="q2" type="text" placeholder="Коротко (напр.: тенге)" class="form-control">
+            <button class="btn" onclick="checkQ2()">Проверить</button>
+          </div>
+          <div id="q2fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>3.</strong> Какое название получила столица Казахстана с <em>1998</em> года?</p>
+          <div class="q-row">
+            <input id="q3" type="text" placeholder="Напр.: Астана" class="form-control">
+            <button class="btn" onclick="checkQ3()">Проверить</button>
+          </div>
+          <div id="q3fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>4.</strong> Укажите годы <em>гражданской войны в Таджикистане</em>:</p>
+          <div class="q-row">
+            <input id="q4" type="text" placeholder="Напр.: 1992–1997" class="form-control">
+            <button class="btn" onclick="checkQ4()">Проверить</button>
+          </div>
+          <div id="q4fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>5.</strong> Как называлась революция <em>2010 года</em> в Кыргызстане?</p>
+          <div class="q-row">
+            <select id="q5" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="tulip">Тюльпановая революция</option>
+              <option value="april">Апрельская революция</option>
+              <option value="wrong">Бархатная революция</option>
+            </select>
+            <button class="btn" onclick="checkQ5()">Проверить</button>
+          </div>
+          <div id="q5fb" class="q-feedback"></div>
+        </div>
+
+      </div>
+      <p class="muted" style="margin-top:10px;">Подсказка: см. разделы «Казахстан», «Туркменистан», «Таджикистан», «Кыргызстан», а также мини‑таймлайн.</p>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; Материал подготовлен при поддержке ChatGPT 2025–2026 Leader — «Государства Центральной Азии: 1991–2017»
+  </footer>
+
+  <script>
+    const norm = s => (s||'').toLowerCase()
+      .replaceAll('ё','е')
+      .replaceAll('—','-')
+      .replaceAll('–','-')
+      .replace(/\s+/g,' ')
+      .trim();
+
+    function checkQ1(){
+      const v = norm(document.getElementById('q1').value);
+      const fb = document.getElementById('q1fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Введите дату.</span>'; return; }
+      const okPatterns = [
+        /16\s*декаб/i,            // 16 декабря
+        /16[.\-/]12[.\-/]1991/,  // 16.12.1991
+        /1991.*16.*декаб/i,
+        /1991[.\-/]12[.\-/]16/
+      ];
+      const hit = okPatterns.some(rx => rx.test(v));
+      fb.innerHTML = hit
+        ? '<span class="ok">Верно!</span> Казахстан провозгласил независимость <strong>16 декабря 1991</strong>.'
+        : '<span class="bad">Нет.</span> Подумайте о середине декабря <strong>1991</strong>.';
+    }
+
+    function checkQ2(){
+      const v = norm(document.getElementById('q2').value);
+      const fb = document.getElementById('q2fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Введите ответ.</span>'; return; }
+      const ok = ['тенге','tenge','teге','теңге'];
+      fb.innerHTML = ok.includes(v)
+        ? '<span class="ok">Верно!</span> Национальная валюта Казахстана — <strong>тенге</strong> (с ноября 1993 года).'
+        : '<span class="bad">Неверно.</span> Подумайте о нацвалюте, введённой в 1993 году.';
+    }
+
+    function checkQ3(){
+      const v = norm(document.getElementById('q3').value);
+      const fb = document.getElementById('q3fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Введите название.</span>'; return; }
+      const ok = ['астана','astana'];
+      fb.innerHTML = ok.includes(v)
+        ? '<span class="ok">Точно!</span> С 1998 года столица получила название <strong>Астана</strong>.'
+        : '<span class="bad">Не это.</span> Подумайте о названии столицы с 1998 года.';
+    }
+
+    function checkQ4(){
+      const v = norm(document.getElementById('q4').value);
+      const fb = document.getElementById('q4fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Введите годы.</span>'; return; }
+      const hit = /(1992).*(1997)/.test(v) || /(1997).*(1992)/.test(v) || /1992\s*[-–—]\s*1997/.test(v);
+      fb.innerHTML = hit
+        ? '<span class="ok">Верно!</span> Гражданская война в Таджикистане: <strong>1992–1997</strong>.'
+        : '<span class="bad">Проверьте.</span> Диапазон охватывает первую половину 1990‑х.';
+    }
+
+    function checkQ5(){
+      const v = document.getElementById('q5').value;
+      const fb = document.getElementById('q5fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      fb.innerHTML = (v==='april')
+        ? '<span class="ok">Верно!</span> В 2010 году Кыргызстан пережил <strong>Апрельскую революцию</strong>.'
+        : '<span class="bad">Неверно.</span> В 2010 году речь о весенних событиях в Бишкеке.';
+    }
+
+    // Плавное появление секций
+    const sections = Array.from(document.querySelectorAll('section'));
+    sections.forEach(s => s.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('inview'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    sections.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
